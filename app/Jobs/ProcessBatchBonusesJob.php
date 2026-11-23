@@ -254,6 +254,8 @@ class ProcessBatchBonusesJob implements ShouldQueue
         return [
             'amount' => [
                 'required' => true,
+                'numeric' => true,
+                'min' => 0,
             ],
             'accrual_from' => [
                 'required' => true,
@@ -273,14 +275,37 @@ class ProcessBatchBonusesJob implements ShouldQueue
 
         foreach ($rules as $field => $fieldRules) {
             $value = $item[$field] ?? null;
-
             $valueStr = is_string($value) ? trim($value) : $value;
 
-            if (($fieldRules['required'] ?? false) && empty($valueStr)) {
+            if (($fieldRules['required'] ?? false) && ($valueStr === null || $valueStr === '')) {
                 $errors[] = [
                     'field' => $field,
                     'code' => IntegrationErrorCode::Required,
                     'message' => ucfirst($field) . ' is required',
+                ];
+
+                continue;
+            }
+
+            if (($fieldRules['numeric'] ?? false) && !is_numeric($valueStr)) {
+                $errors[] = [
+                    'field' => $field,
+                    'code' => IntegrationErrorCode::InvalidValue,
+                    'message' => ucfirst($field) . ' must be numeric',
+                ];
+
+                continue;
+            }
+
+            if (
+                isset($fieldRules['min']) &&
+                is_numeric($valueStr) &&
+                (float) $valueStr < $fieldRules['min']
+            ) {
+                $errors[] = [
+                    'field' => $field,
+                    'code' => IntegrationErrorCode::InvalidValue,
+                    'message' => ucfirst($field) . ' must be at least ' . $fieldRules['min'],
                 ];
             }
         }
