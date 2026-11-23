@@ -113,6 +113,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/orders/create', [OrdersGetController::class, 'create']);
         Route::post('/orders/update', [OrdersGetController::class, 'update']);
         Route::post('/orders/rebuild', [OrdersGetController::class, 'rebuild']);
+        Route::post('/orders/ttn', [OrdersGetController::class, 'ttn']);
 
         Route::get('/one-click-orders', [OneClickBuySyncController::class, 'show']);
 

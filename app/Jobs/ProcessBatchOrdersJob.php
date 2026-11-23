@@ -354,7 +354,7 @@ class ProcessBatchOrdersJob implements ShouldQueue
             isset($data['shop_phone']);
     }
 
-    private function validateNovaPoshtaCourier(array $data): bool
+    private function validateNovaPoshtaWarehouse(array $data): bool
     {
         return
             isset($data['np_area']) &&
@@ -364,7 +364,7 @@ class ProcessBatchOrdersJob implements ShouldQueue
             isset($data['np_warehouse_address']);
     }
 
-    private function validateNovaPoshtaWarehouse(array $data): bool
+    private function validateNovaPoshtaCourier(array $data): bool
     {
         return
             isset($data['np_street_ref']) &&

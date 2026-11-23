@@ -9,6 +9,7 @@ use App\Http\Resources\PaginationResource;
 use App\Jobs\ProcessBatchOrdersJob;
 use App\Jobs\ProcessBatchOrdersCreateJob;
 use App\Jobs\ProcessBatchOrderStatusesJob;
+use App\Jobs\ProcessBatchOrderTTNJob;
 use App\Models\IntegrationBatch;
 use App\Models\Order;
 use Illuminate\Http\Request;
@@ -115,6 +116,31 @@ class OrdersGetController extends Controller
         ]);
 
         ProcessBatchOrderStatusesJob::dispatch($batch)->onQueue('import_1c');
+
+        return response()->json([
+            'job_id' => $batch->id,
+        ]);
+    }
+
+    public function ttn(Request $request)
+    {
+        $data = json_decode($request->getContent(), true);
+
+        if (empty($data)) {
+            return response()->json([
+                'message' => 'Empty payload'
+            ], 422);
+        }
+
+        $batch = IntegrationBatch::create([
+            'integration' => '1c',
+            'entity' => 'order_ttns',
+            'status' => IntegrationBatchStatus::Pending,
+            'items_count' => count($data),
+            'payload' => $request->getContent(),
+        ]);
+
+        ProcessBatchOrderTTNJob::dispatch($batch)->onQueue('import_1c');
 
         return response()->json([
             'job_id' => $batch->id,

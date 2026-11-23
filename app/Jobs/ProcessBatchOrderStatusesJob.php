@@ -98,6 +98,8 @@ class ProcessBatchOrderStatusesJob implements ShouldQueue
         $failed = 0;
 
         foreach ($orders as $index => $item) {
+            $publicToken = $item['public_token'] ?? null;
+
             $errors = $this->validateItem($item);
 
             if (!empty($errors)) {
@@ -109,14 +111,14 @@ class ProcessBatchOrderStatusesJob implements ShouldQueue
                         code: $error['code']->value,
                         message: $error['message'],
                         field: $error['field'],
-                        externalId: $item['id'] ?: null,
+                        externalId: $publicToken,
                     );
                 }
 
                 continue;
             }
 
-            $order = Order::where('public_token', $item['public_token'])->first();
+            $order = Order::where('public_token', $publicToken)->first();
 
             if (!$order) {
                 $failed++;
@@ -125,7 +127,7 @@ class ProcessBatchOrderStatusesJob implements ShouldQueue
                     index: $index,
                     code: IntegrationErrorCode::InvalidValue->value,
                     message: 'Order not found',
-                    externalId: $item['id'],
+                    externalId: $publicToken,
                 );
 
                 continue;
@@ -141,7 +143,7 @@ class ProcessBatchOrderStatusesJob implements ShouldQueue
                     code: IntegrationErrorCode::InvalidValue->value,
                     message: 'Invalid value',
                     field: 'status',
-                    externalId: $item['id'],
+                    externalId: $publicToken,
                 );
 
                 continue;
