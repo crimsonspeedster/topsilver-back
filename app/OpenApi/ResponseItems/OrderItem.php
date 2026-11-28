@@ -96,6 +96,8 @@ use OpenApi\Attributes as OA;
                         new OA\Property(property: "np_street_name", type: "string"),
                         new OA\Property(property: "np_locality_ref", type: "string"),
                         new OA\Property(property: "np_locality_name", type: "string"),
+                        new OA\Property(property: "np_locality_type", type: "string"),
+                        new OA\Property(property: "np_area_name", type: "string"),
                         new OA\Property(property: "np_house_number", type: "string"),
                         new OA\Property(property: "np_apartment_number", type: "string", nullable: true),
                         new OA\Property(property: "np_ttn", type: "string", nullable: true),

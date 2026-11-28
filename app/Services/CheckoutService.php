@@ -281,6 +281,8 @@ class CheckoutService
                 $shippingData['np_street_name'] = $data['np_street_name'];
                 $shippingData['np_locality_ref'] = $data['np_locality_ref'];
                 $shippingData['np_locality_name'] = $data['np_locality_name'];
+                $shippingData['np_locality_type'] = $data['np_locality_type'];
+                $shippingData['np_area_name'] = $data['np_area_name'];
                 $shippingData['np_house_number'] = $data['np_house_number'];
                 $shippingData['np_apartment_number'] = $data['np_apartment_number'];
                 $shippingData['np_ttn'] = null;

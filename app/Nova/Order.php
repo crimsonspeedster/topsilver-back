@@ -79,6 +79,10 @@ class Order extends Resource
         return [
             ID::make()->sortable(),
 
+            DateTime::make('Created At')
+                ->sortable()
+                ->readonly(),
+
             Select::make('Status')
                 ->options(OrderStatus::options())
                 ->displayUsingLabels()

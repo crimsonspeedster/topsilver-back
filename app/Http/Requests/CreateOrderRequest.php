@@ -101,6 +101,16 @@ class CreateOrderRequest extends FormRequest
                 ['required', 'string'],
                 ['nullable']
             ),
+            'np_locality_type' => Rule::when(
+                fn () => $this->shippingMethod()?->type === ShippingMethods::NOVA_POSHTA_COURIER,
+                ['required', 'string'],
+                ['nullable']
+            ),
+            'np_area_name' => Rule::when(
+                fn () => $this->shippingMethod()?->type === ShippingMethods::NOVA_POSHTA_COURIER,
+                ['required', 'string'],
+                ['nullable']
+            ),
             'np_house_number' => Rule::when(
                 fn () => $this->shippingMethod()?->type === ShippingMethods::NOVA_POSHTA_COURIER,
                 ['required', 'integer'],
