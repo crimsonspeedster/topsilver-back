@@ -50,9 +50,10 @@ class ProductVariant extends Model
     public function decrementStock(int $qty): void
     {
         $this->decrement('stock', $qty);
+        $this->refresh();
 
-        if ($this->stock <= 0) {
-            $this->update(['stock_status' => 'out_of_stock']);
+        if ($this->stock <= 0 && $this->stock_status !== StockStatus::OutOfStock) {
+            $this->update(['stock_status' => StockStatus::OutOfStock]);
         }
     }
 
