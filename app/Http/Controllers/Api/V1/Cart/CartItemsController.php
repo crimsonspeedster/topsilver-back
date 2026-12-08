@@ -88,33 +88,7 @@ class CartItemsController extends Controller
                 $entity instanceof Product &&
                 $entity->type !== ProductTypes::COMPANION
             ) {
-                $hasCompanion = CartItem::query()
-                    ->where('cart_id', $cart->id)
-                    ->where('entity_type', Product::class)
-                    ->whereExists(function ($query) {
-                        $query->selectRaw(1)
-                            ->from('products')
-                            ->whereColumn('products.id', 'cart_items.entity_id')
-                            ->where('products.type', ProductTypes::COMPANION);
-                    })
-                    ->exists();
-
-                if (!$hasCompanion) {
-                    $companion = Product::query()
-                        ->where('type', ProductTypes::COMPANION)
-                        ->first();
-
-                    if ($companion) {
-                        CartItem::create([
-                            'cart_id' => $cart->id,
-                            'entity_id' => $companion->id,
-                            'entity_type' => Product::class,
-                            'product_variant_id' => null,
-                            'quantity' => 1,
-                            'price' => $this->getEntityPrice($companion),
-                        ]);
-                    }
-                }
+                $this->syncCompanionQuantity($cart);
             }
 
             return $this->cartService->recalculateCart($cart);
@@ -182,6 +156,10 @@ class CartItemsController extends Controller
                 'quantity' => $validated['quantity'],
             ]);
 
+            if ($entity instanceof Product && $entity->type !== ProductTypes::COMPANION) {
+                $this->syncCompanionQuantity($cart);
+            }
+
             return $this->cartService->recalculateCart($cart);
         });
 
@@ -204,7 +182,12 @@ class CartItemsController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            $entity = $item->entity;
             $item->delete();
+
+            if ($entity instanceof Product && $entity->type !== ProductTypes::COMPANION) {
+                $this->syncCompanionQuantity($cart);
+            }
 
             return $this->cartService->recalculateCart($cart);
         });
@@ -236,5 +219,52 @@ class CartItemsController extends Controller
         }
 
         return 0;
+    }
+
+    private function syncCompanionQuantity($cart): void
+    {
+        $companion = Product::query()->where('type', ProductTypes::COMPANION)->first();
+
+        if (!$companion) {
+            return;
+        }
+
+        $companionIds = Product::query()
+            ->where('type', ProductTypes::COMPANION)
+            ->pluck('id');
+
+        $items = CartItem::query()
+            ->where('cart_id', $cart->id)
+            ->where('entity_type', Product::class)
+            ->whereIn('entity_id', $companionIds)
+            ->whereNull('product_variant_id')
+            ->lockForUpdate()
+            ->get();
+
+        $item = $items->firstWhere('entity_id', $companion->id) ?? $items->first();
+
+        $quantity = CartItem::query()
+            ->where('cart_id', $cart->id)
+            ->where('entity_type', Product::class)
+            ->whereNotIn('entity_id', $companionIds)
+            ->sum('quantity');
+
+        // Older cart behavior could leave multiple COMPANION rows behind.
+        $items->where('id', '!=', $item?->id)->each->delete();
+
+        if ($quantity <= 0) {
+            $item?->delete();
+        } elseif ($item) {
+            $item->update(['quantity' => $quantity]);
+        } else {
+            CartItem::create([
+                'cart_id' => $cart->id,
+                'entity_id' => $companion->id,
+                'entity_type' => Product::class,
+                'product_variant_id' => null,
+                'quantity' => $quantity,
+                'price' => $this->getEntityPrice($companion),
+            ]);
+        }
     }
 }
