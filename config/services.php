@@ -53,4 +53,10 @@ return [
     'nova_poshta_key' => env('NOVA_POSHTA_KEY', ''),
 
     'ukr_poshta_bearer' => env('UKR_POSHTA_KEY', ''),
+
+    'wayforpay' => [
+        'merchant_account' => env('WAYFORPAY_MERCHANT_ACCOUNT', ''),
+        'merchant_secret' => env('WAYFORPAY_MERCHANT_SECRET', ''),
+        'merchant_domain' => env('WAYFORPAY_MERCHANT_DOMAIN', ''),
+    ],
 ];

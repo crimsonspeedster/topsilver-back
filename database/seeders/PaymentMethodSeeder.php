@@ -35,6 +35,15 @@ class PaymentMethodSeeder extends Seeder
                     'private_key' => config('services.liqpay.private_key'),
                 ],
             ],
+            [
+                'type' => PaymentMethods::WAYFORPAY,
+                'name' => 'Оплата Online by WayForPay',
+                'config' => [
+                    'merchant_account' => config('services.wayforpay.merchant_account'),
+                    'merchant_secret' => config('services.wayforpay.merchant_secret'),
+                    'merchant_domain' => config('services.wayforpay.merchant_domain'),
+                ],
+            ],
         ];
 
         foreach ($methods as $method) {

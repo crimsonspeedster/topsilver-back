@@ -1,82 +1,82 @@
 <?php
+
 namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethods;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\PaymentMethod;
 use App\Services\LiqPayService;
+use App\Services\PaymentStatusUpdater;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Exception;
+use Throwable;
 
 class LiqPayController extends Controller
 {
-    public function callback(Request $request)
+    public function callback(Request $request, PaymentStatusUpdater $statusUpdater)
     {
         $validated = $request->validate([
             'data' => ['required', 'string'],
             'signature' => ['required', 'string'],
         ]);
 
-        $data = $validated['data'];
-        $signature = $validated['signature'];
+        $paymentMethod = PaymentMethod::query()
+            ->where('type', PaymentMethods::LIQPAY)
+            ->first();
 
-        $paymentMethod = PaymentMethod::active()
-            ->where('type', '=', PaymentMethods::LIQPAY)
-            ->firstOrFail();
+        if (!$paymentMethod) {
+            return response('Payment method not found', 404);
+        }
 
-        $liqpayService = new LiqPayService($paymentMethod);
+        $liqpay = new LiqPayService($paymentMethod);
 
         try {
-            $isValid = $liqpayService->validateSignature($data, $signature);
-        } catch (Exception $e) {
-            return response($e->getMessage(), 500);
+            if (!$liqpay->validateSignature($validated['data'], $validated['signature'])) {
+                return response('Invalid signature', 400);
+            }
+
+            $payload = $liqpay->decodeData($validated['data']);
+        } catch (Throwable $exception) {
+            Log::warning('LiqPay callback validation failed: ' . $exception->getMessage());
+            return response('Invalid callback', 400);
         }
 
-        if (!$isValid) {
-            return response('Invalid signature', 400);
-        }
+        $reference = (string) ($payload['order_id'] ?? '');
+        $status = (string) ($payload['status'] ?? '');
 
-        try {
-            $payload = $liqpayService->decodeData($data);
-        }
-        catch (Exception $e) {
-            Log::error('LiqPay Error: ' . $e->getMessage());
-
+        if ($reference === '' || $status === '') {
             return response('Bad request', 400);
         }
 
-        $order_id = (int) $payload['order_id'];
-        $order = Order::find($order_id);
+        $payment = Payment::query()
+            ->where('provider', PaymentMethods::LIQPAY->value)
+            ->where('merchant_payment_id', $reference)
+            ->first();
 
-        if (!$order) {
+        if ($payment) {
+            $statusUpdater->apply($payment, $status, $payload);
             return response('OK', 200);
         }
 
-        if (in_array($order->status, OrderStatus::withoutPending())) {
-            return response('OK', 200);
+        // Legacy callbacks used the numeric order ID as LiqPay order_id.
+        if (ctype_digit($reference) && ($order = Order::find((int) $reference))) {
+            $this->applyLegacyOrderStatus($order, $status);
         }
-
-        switch ($payload['status']) {
-            case 'success':
-                $order->status = OrderStatus::CREATED;
-                $order->paid_at = now();
-                break;
-            case 'failure':
-            case 'error':
-                $order->status = OrderStatus::CANCELLED;
-                break;
-            case 'processing':
-                $order->status = OrderStatus::PENDING_PAYMENT;
-                break;
-            default:
-                break;
-        }
-
-        $order->save();
 
         return response('OK', 200);
+    }
+
+    private function applyLegacyOrderStatus(Order $order, string $providerStatus): void
+    {
+        $status = strtolower($providerStatus);
+
+        if (in_array($status, ['success', 'paid', 'sandbox'], true)) {
+            $order->update(['status' => OrderStatus::PAID, 'paid_at' => $order->paid_at ?? now()]);
+        } elseif (in_array($status, ['expired', 'cancelled', 'canceled'], true) && $order->status === OrderStatus::PENDING_PAYMENT) {
+            $order->update(['status' => OrderStatus::CANCELLED]);
+        }
     }
 }

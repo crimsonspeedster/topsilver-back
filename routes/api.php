@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\V1\User\UserController;
 use App\Http\Controllers\Api\V1\User\UserUpdateController;
 use App\Http\Controllers\Api\V1\User\SendEmailVerificationController;
 use App\Http\Controllers\Api\V1\WishlistController;
+use App\Http\Controllers\Api\V1\WayForPayController;
 use App\Http\Controllers\Api\V1\BuyInOneClickController;
 use App\Http\Controllers\Api\V1\Integrations\OneC\TaxonomySyncController;
 use App\Http\Controllers\Api\V1\Integrations\OneC\PromotionSyncController;
@@ -188,6 +189,8 @@ Route::prefix('v1')->group(function () {
         ->name('payments.liqpay.callback');
     Route::post('/payments/monobank/callback', [MonopayController::class, 'callback'])
         ->name('payments.monobank.callback');
+    Route::post('/payments/wayforpay/callback', [WayForPayController::class, 'callback'])
+        ->name('payments.wayforpay.callback');
 
     Route::middleware('throttle:email-verify')
         ->post('/email/verify', EmailVerificationController::class);

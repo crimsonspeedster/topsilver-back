@@ -2,6 +2,7 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\PaymentMethod;
 use Exception;
 use Illuminate\Http\Client\ConnectionException;
@@ -29,29 +30,41 @@ class MonobankPay
      * @throws ConnectionException
      * @throws Exception
      */
-    public function createInvoice(Order $order): array
+    public function createInvoice(Order $order, Payment $payment): array
     {
         if (!$this->token) {
             throw new Exception('No token provided');
         }
 
-        $payload = $this->buildPayload($order);
+        $payload = $this->buildPayload($order, $payment);
 
-        return Http::withHeaders([
+        $payment->update([
+            'request_payload' => $payload,
+            'last_attempt_at' => now(),
+        ]);
+
+        $response = Http::withHeaders([
             'X-Token' => $this->token,
         ])
             ->post($this->baseUrl . '/invoice/create', $payload)
             ->throw()
             ->json();
+
+        $payment->update([
+            'external_payment_id' => $response['invoiceId'] ?? null,
+            'response_payload' => $response,
+        ]);
+
+        return $response;
     }
 
-    protected function buildPayload(Order $order): array
+    protected function buildPayload(Order $order, Payment $payment): array
     {
         return [
             'amount' => (int) round($order->total * 100), // копейки
             'ccy' => 980,
             'merchantPaymInfo' => [
-                'reference' => (string) $order->id,
+                'reference' => $payment->merchant_payment_id,
                 'destination' => "Order #{$order->id}",
                 'comment' => "Order #{$order->id}",
                 'basketOrder' => $this->buildBasket($order),
@@ -68,13 +81,13 @@ class MonobankPay
     {
         return $order->items->map(function ($item) {
             return [
-                'name' => $item->product_name,
+                'name' => $item->entity_name,
                 'qty' => (int) $item->quantity,
-                'sum' => (int) round($item->product_price * 100),
+                'sum' => (int) round($item->entity_price * 100),
                 'total' => (int) round($item->total * 100),
                 'unit' => 'шт.',
-                'icon' => $item->product_image,
-                'code' => (string) $item->product_id,
+                'icon' => $item->entity_image,
+                'code' => (string) $item->entity_id,
             ];
         })->toArray();
     }

@@ -66,6 +66,11 @@ class Order extends Model
         );
     }
 
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
     public function certificates(): BelongsToMany
     {
         return $this->belongsToMany(

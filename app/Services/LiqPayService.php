@@ -2,6 +2,7 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\PaymentMethod;
 use Exception;
 use LiqPay;
@@ -21,7 +22,7 @@ class LiqPayService
     /**
      * @throws Exception
      */
-    public function generatePaymentForm(Order $order): array
+    public function generatePaymentForm(Order $order, Payment $payment): array
     {
         if (!$this->public_key || !$this->private_key) {
             throw new Exception('No public key or private key');
@@ -32,16 +33,26 @@ class LiqPayService
             $this->private_key,
         );
 
-        return $liqpay->cnb_form_raw([
+        $params = [
             'action' => 'pay',
             'version' => '3',
             'amount' => $order->total,
             'currency' => 'UAH',
             'description' => "Order #{$order->id}",
-            'order_id' => (string)$order->id,
+            'order_id' => $payment->merchant_payment_id,
             'result_url' => config('app.frontend_url') . '/payment/result?order_id=' . $order->id,
             'server_url' => route('payments.liqpay.callback'),
+        ];
+
+        $form = $liqpay->cnb_form_raw($params);
+
+        $payment->update([
+            'request_payload' => $params,
+            'response_payload' => $form,
+            'last_attempt_at' => now(),
         ]);
+
+        return $form;
     }
 
     /**
@@ -73,10 +84,16 @@ class LiqPayService
             throw new Exception('No public key or private key');
         }
 
-        $expectedSignature = base64_encode(
+        // Current LiqPay callbacks use SHA3-256. Accept the SHA1 format too
+        // for compatibility with the SDK version used to generate checkout forms.
+        $sha3Signature = base64_encode(
+            hash('sha3-256', $this->private_key . $data . $this->private_key, true)
+        );
+        $sha1Signature = base64_encode(
             sha1($this->private_key . $data . $this->private_key, true)
         );
 
-        return hash_equals($expectedSignature, $signature);
+        return hash_equals($sha3Signature, $signature)
+            || hash_equals($sha1Signature, $signature);
     }
 }
