@@ -372,8 +372,14 @@ class ProcessBatchOrdersCreateJob implements ShouldQueue
             'local_pickup' => $this->validateLocalPickup($data),
             'nova_poshta_courier' => $this->validateNovaPoshtaCourier($data),
             'nova_poshta_warehouse' => $this->validateNovaPoshtaWarehouse($data),
+            'ukr_poshta' => $this->validateUKRPoshta($data),
             default => false,
         };
+    }
+
+    private function validateUKRPoshta(array $data): bool
+    {
+        return isset($data['ukr_poshta_region_ref']);
     }
 
     private function validateLocalPickup(array $data): bool

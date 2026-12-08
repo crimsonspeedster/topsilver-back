@@ -51,4 +51,6 @@ return [
     'monobank_token' => env('MONOBANK_TOKEN', ''),
 
     'nova_poshta_key' => env('NOVA_POSHTA_KEY', ''),
+
+    'ukr_poshta_bearer' => env('UKR_POSHTA_KEY', ''),
 ];

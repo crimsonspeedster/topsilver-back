@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\LiqPayController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\MonopayController;
 use App\Http\Controllers\Api\V1\NPController;
+use App\Http\Controllers\Api\V1\UkrPoshtaController;
 use App\Http\Controllers\Api\V1\PageController;
 use App\Http\Controllers\Api\V1\PaymentMethodsController;
 use App\Http\Controllers\Api\V1\ProductsController;
@@ -160,6 +161,12 @@ Route::prefix('v1')->group(function () {
 
             Route::get('/locality', [NPController::class, 'localities']);
             Route::get('/locality/{localityRef}/streets', [NPController::class, 'streetsByCity']);
+        });
+
+        Route::prefix('ukr-poshta')->group(function () {
+            Route::get('/regions', [UkrPoshtaController::class, 'regions']);
+            Route::get('/regions/{regionId}/cities', [UkrPoshtaController::class, 'citiesByRegion']);
+            Route::get('/regions/{regionId}/cities/{cityId}/offices', [UkrPoshtaController::class, 'officesByCity']);
         });
     });
 

@@ -20,7 +20,12 @@ Schedule::command('sitemap:generate')
     ->dailyAt('02:00')
     ->timezone('Europe/Kyiv');
 
-Schedule::command('sync:nova-poshta')
+Schedule::command('sync:ukr-poshta')
     ->sundays()
     ->at('03:00')
+    ->timezone('Europe/Kyiv');
+
+Schedule::command('sync:nova-poshta')
+    ->sundays()
+    ->at('04:00')
     ->timezone('Europe/Kyiv');

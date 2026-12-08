@@ -27,6 +27,10 @@ class ShippingMethodSeeder extends Seeder
                 'type' => ShippingMethods::LOCAL_PICKUP,
                 'name' => 'Самовивіз',
             ],
+            [
+                'type' => ShippingMethods::UKR_POSHTA,
+                'name' => 'Укр пошта',
+            ],
         ];
 
         foreach ($methods as $method) {

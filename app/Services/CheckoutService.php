@@ -16,6 +16,9 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\ShippingMethod;
 use App\Models\Shop;
+use App\Models\UkrPoshtaCity;
+use App\Models\UkrPoshtaOffice;
+use App\Models\UkrPoshtaRegion;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -286,6 +289,20 @@ class CheckoutService
                 $shippingData['np_house_number'] = $data['np_house_number'];
                 $shippingData['np_apartment_number'] = $data['np_apartment_number'];
                 $shippingData['np_ttn'] = null;
+                break;
+            case ShippingMethods::UKR_POSHTA:
+                $office = UkrPoshtaOffice::query()
+                    ->with('city.region')
+                    ->where('ref', $data['ukr_poshta_office_ref'])
+                    ->firstOrFail();
+
+                $shippingData['ukr_poshta_region_ref'] = $office->city?->region?->ref;
+                $shippingData['ukr_poshta_city_ref'] = $office->city?->ref;
+                $shippingData['ukr_poshta_office_ref'] = $office->ref;
+                $shippingData['ukr_poshta_office_postcode'] =  $office->postcode;
+                $shippingData['ukr_poshta_office_address'] = $office->address;
+                $shippingData['ukr_poshta_city_name'] = $office->city?->name_ua;
+                $shippingData['ukr_poshta_region_name'] = $office->city?->region?->name_ua;
                 break;
             default:
                 break;

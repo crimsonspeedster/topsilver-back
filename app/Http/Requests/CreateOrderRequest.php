@@ -71,6 +71,11 @@ class CreateOrderRequest extends FormRequest
                 ['required', 'integer', 'exists:shops,id'],
                 ['nullable']
             ),
+            'ukr_poshta_office_ref' => Rule::when(
+                fn () => $this->shippingMethod()?->type === ShippingMethods::UKR_POSHTA,
+                ['required', 'string', 'exists:ukr_poshta_offices,ref'],
+                ['nullable']
+            ),
             'np_warehouse_ref' => Rule::when(
                 fn () => $this->shippingMethod()?->type === ShippingMethods::NOVA_POSHTA_WAREHOUSE,
                 ['required', 'string', 'exists:np_warehouses,ref'],

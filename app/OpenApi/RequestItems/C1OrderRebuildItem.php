@@ -46,6 +46,17 @@ use OpenApi\Attributes as OA;
                 ),
                 new OA\Schema(
                     properties: [
+                        new OA\Property(property: "shipping_method_type", type: "string", enum: [ShippingMethods::UKR_POSHTA->value]),
+                        new OA\Property(property: "ukr_poshta_office_ref", type: "string", example: "ref"),
+                        new OA\Property(property: "ukr_poshta_office_address", type: "string", nullable: true),
+                        new OA\Property(property: "ukr_poshta_city_name", type: "string", nullable: true),
+                        new OA\Property(property: "ukr_poshta_region_name", type: "string", nullable: true),
+                        new OA\Property(property: "ukr_poshta_office_postcode", type: "string", nullable: true),
+                    ],
+                    type: "object"
+                ),
+                new OA\Schema(
+                    properties: [
                         new OA\Property(property: "shipping_method_type", type: "string", enum: [ShippingMethods::NOVA_POSHTA_WAREHOUSE->value]),
                         new OA\Property(property: "np_area", type: "string"),
                         new OA\Property(property: "np_city", type: "string"),

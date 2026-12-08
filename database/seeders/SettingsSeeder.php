@@ -34,6 +34,7 @@ class SettingsSeeder extends Seeder
         }
 
         $this->createTextSetting('np_api_key', config('services.nova_poshta_key'));
+        $this->createTextSetting('ukr_poshta_api_bearer', config('services.ukr_poshta_bearer'));
         $this->createImageSetting('logo', $logo_path);
         $this->createImageSetting('watermark_image', $logo_path);
         $this->createImageSetting('checkout_banner', $banner_path);
