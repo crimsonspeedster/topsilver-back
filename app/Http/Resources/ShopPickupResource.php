@@ -19,6 +19,8 @@ class ShopPickupResource extends JsonResource
                 ? new CityResource($this->city)
                 : null,
             'address' => $this->address,
+            'time_working' => $this->time_working,
+            'phone' => $this->phone,
         ];
     }
 }

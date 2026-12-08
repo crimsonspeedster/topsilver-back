@@ -9,6 +9,7 @@ use App\Http\Resources\SeoBlockResource;
 use App\Http\Resources\ShopPickupResource;
 use App\Http\Resources\TaxonomyCollectionResource;
 use App\Http\Resources\VideoResource;
+use App\Http\Resources\CityResource;
 use App\Models\Product;
 use App\Services\CurrencyService;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -85,7 +86,15 @@ class ProductPDPResource extends JsonResource
                 ? new SeoBlockResource($this->seoBlock)
                 : null,
             'shops' => $this->relationLoaded('shops')
-                ? ShopPickupResource::collection($this->shops)
+                ? $this->shops
+                    ->filter(fn ($shop) => $shop->city)
+                    ->sortBy(fn ($shop) => mb_strtolower($shop->city->name))
+                    ->groupBy('city_id')
+                    ->map(fn ($shops) => [
+                        'city' => new CityResource($shops->first()->city),
+                        'shops' => ShopPickupResource::collection($shops->values()),
+                    ])
+                    ->values()
                 : [],
         ];
     }

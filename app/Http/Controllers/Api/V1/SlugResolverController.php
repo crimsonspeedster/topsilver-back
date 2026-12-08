@@ -140,6 +140,7 @@ class SlugResolverController extends Controller
             'groupProducts.labels',
             'seoBlock',
             'videos',
+            'shops.city.region'
         ]);
 
         $breadcrumbs = $this->productService->getBreadcrumbs($product);
