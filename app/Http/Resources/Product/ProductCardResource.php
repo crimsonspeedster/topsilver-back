@@ -43,10 +43,6 @@ class ProductCardResource extends JsonResource
             'stock' => $this->stock,
             'manage_stock' => $this->manage_stock,
             'type' => $this->type,
-            'variant_attributes' => $this->variant_attributes,
-            'variants' => $this->relationLoaded('variants')
-                ? ProductVariantResource::collection($this->variants)
-                : [],
         ];
     }
 }
