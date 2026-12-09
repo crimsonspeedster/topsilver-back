@@ -136,8 +136,13 @@ class SlugResolverController extends Controller
             'attributeTerms.attribute',
             'crossSellsLimited.sluggable',
             'crossSellsLimited.labels',
-            'groupProducts.sluggable',
-            'groupProducts.labels',
+            'groupProducts' => function ($query) use ($product) {
+                $query
+                    ->whereKeyNot($product->getKey())
+                    ->where('status', EntityStatus::Published)
+                    ->limit(6)
+                    ->with(['sluggable', 'labels']);
+            },
             'seoBlock',
             'videos',
             'shops.city.region'
