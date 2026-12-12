@@ -146,7 +146,7 @@ class ProcessBatchShopsJob implements ShouldQueue
             $title = trim($item['title'] ?? '');
             $address = trim($item['address'] ?? '');
             $addressLink = trim($item['address_link'] ?? '');
-            $phone = trim($item['phone'] ?? '');
+            $phone = trim($item['phone'] ?? '') ?: null;
             $timeWorking = trim($item['time_working'] ?? '');
             $externalID = trim($item['id'] ?? '');
             $shortDescription = trim($item['short_description'] ?? '');
@@ -263,9 +263,6 @@ class ProcessBatchShopsJob implements ShouldQueue
                 'required' => true,
             ],
             'address_link' => [
-                'required' => true,
-            ],
-            'phone' => [
                 'required' => true,
             ],
             'time_working' => [

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\SettingsResolver;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
@@ -28,5 +29,13 @@ class Setting extends Model
             Cache::forget("settings:{$setting->key}");
             Cache::forget('settings:all');
         });
+    }
+
+    public function getDataAttribute(): array
+    {
+        return app(SettingsResolver::class)->resolve(
+            $this->type,
+            $this->value
+        );
     }
 }

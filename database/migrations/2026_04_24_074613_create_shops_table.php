@@ -22,7 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('city_id');
             $table->string('address');
             $table->string('address_link');
-            $table->string('phone');
+            $table->string('phone')->nullable();
             $table->string('time_working');
             $table->timestamps();
         });

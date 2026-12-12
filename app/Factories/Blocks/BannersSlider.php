@@ -23,19 +23,19 @@ class BannersSlider implements Block
         $blocks = [];
 
         for ($i = 1; $i <= 3; $i++) {
-            $fake_image_path = self::fakeImage();
+            $fake_image_path = self::fakeImage($i - 1);
 
             $blocks[] = [
                 'key' => Str::uuid()->toString(),
                 'layout' => 'BannersSliderItem',
                 'attributes' => [
-                    'overhead' => 'overhead',
-                    'title' => 'title',
-                    'text_color' => 'black',
-                    'title_tag' => fake()->randomElement(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']),
-                    'position' => fake()->randomElement(['left', 'center']),
+                    'overhead' => null,
+                    'title' => null,
+                    'text_color' => null,
+                    'title_tag' => null,
+                    'position' => null,
                     'button' => [self::button()],
-                    'image' => Storage::disk('public')->url($fake_image_path),
+                    'image' => $fake_image_path,
                 ],
             ];
         }
@@ -51,20 +51,20 @@ class BannersSlider implements Block
             'attributes' => [
                 'title' => 'Button',
                 'link_type' => 'external',
-                'link' => fake()->url(),
+                'link' => '#',
             ]
         ];
     }
 
-    private static function fakeImage(): string
+    private static function fakeImage(int $num): string
     {
         $images = [
-            'resources/src/img/slider-1.jpg',
-            'resources/src/img/slider-2.jpg',
-            'resources/src/img/slider-3.jpg',
+            'resources/src/img/production/banners_slider/banner_1.jpg',
+            'resources/src/img/production/banners_slider/banner_2.jpg',
+            'resources/src/img/production/banners_slider/banner_3.jpg',
         ];
 
-        $randomImage = fake()->randomElement($images);
+        $randomImage = $num ? $images[$num] : fake()->randomElement($images);
         $source = base_path($randomImage);
         $extension = pathinfo($source, PATHINFO_EXTENSION);
         $fileName = 'settings/' . Str::uuid() . '.' . $extension;

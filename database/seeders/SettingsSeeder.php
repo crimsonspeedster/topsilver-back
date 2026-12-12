@@ -40,11 +40,18 @@ class SettingsSeeder extends Seeder
         $this->createImageSetting('checkout_banner', $banner_path);
         $this->createImageSetting('cart_banner', $banner_path);
         $this->createNumberSetting('free_shipping', 5000);
-        $this->createTextSetting('top_banner_text', fake()->sentence());
-        $this->createTextSetting('subscribe_text', fake()->text());
-        $this->createMarkdownSetting('delivery_and_return', fake()->realText(2000));
-        $this->createMarkdownSetting('size_guide', fake()->realText(1500));
-        $this->createSocialLinksSetting('social_links', 4);
+        $this->createTextSetting('top_banner_text', 'Безкоштовна доставка від 3000 грн по всій Україні.');
+        $this->createTextSetting('subscribe_text', "
+            <p>TOP SILVER — срібні прикраси створені для тебе, щоб підкреслити жіночність та красу. Стильні та вишукані моделі для особливих подій та повсякденних образів: casual style, стримана геометрія, незмінна у часі класика, дизайнерські форми та актуальні тренди.</p>
+            <p>TOP SILVER — прикраси, які тобі личать.</p>
+        ");
+        $this->createTextSetting('footer_description', "
+            ПН-ПТ 09:00 - 20:00 <br>
+            СБ-НД 09:00 - 20:00
+        ");
+        $this->createCodeSetting('delivery_and_return', fake()->realText(2000));
+        $this->createCodeSetting('size_guide', fake()->realText(1500));
+        $this->createSocialLinksSetting('social_links');
         $this->createContactSetting('contacts', 4);
         $this->createBoolSetting('show_watermark', true);
         $this->createProductAdvantagesSetting('product_advantages');
@@ -95,14 +102,14 @@ class SettingsSeeder extends Seeder
         ]);
     }
 
-    private function createMarkdownSetting (string $key, string $text): void
+    private function createCodeSetting (string $key, string $text): void
     {
         Setting::create([
             'key' => $key,
             'value' => [
                 'data' => $text,
             ],
-            'type' => 'markdown',
+            'type' => 'code',
         ]);
     }
 
@@ -148,35 +155,71 @@ class SettingsSeeder extends Seeder
 
     private function createContactSetting (string $key, int $amount): void
     {
-        $contacts = [];
-
-        for ($i = 0; $i < $amount; $i++) {
-            $image_path = $this->fakeContactImage();
-
-            $type = fake()->randomElement(['text', 'link']);
-
-            if ($type === 'link') {
-                $contacts[] = [
-                    'key' => Str::uuid()->toString(),
-                    'layout' => 'ContactItemLink',
-                    'attributes' => [
-                        'title' => fake()->sentence(),
-                        'link' => fake()->url(),
-                        'image' => Storage::disk('public')->url($image_path),
-                    ],
-                ];
-            }
-            else {
-                $contacts[] = [
-                    'key' => Str::uuid()->toString(),
-                    'layout' => 'ContactItemText',
-                    'attributes' => [
-                        'title' => fake()->sentence(),
-                        'image' => Storage::disk('public')->url($image_path),
-                    ],
-                ];
-            }
-        }
+        $contacts = [
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => '+380 96 977 12 77',
+                    'link' => 'tel:+380969771277',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/phone.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => 'sale.top.silver@gmail.com',
+                    'link' => 'mailto:sale.top.silver@gmail.com',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/mail.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => '@top.silver.ua',
+                    'link' => 'https://www.instagram.com/top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/instagram.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => '@top.silver.ua',
+                    'link' => 'https://t.me/TopSilver_Online/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/telegram.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => 'TOP SILVER',
+                    'link' => 'https://facebook.com/top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/facebook.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => '@top.silver.ua',
+                    'link' => 'https://www.tiktok.com/@top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/tik-tok.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'ContactItemLink',
+                'attributes' => [
+                    'title' => 'top.silver.ua',
+                    'link' => 'https://www.threads.com/@top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/threads.svg'),
+                ],
+            ],
+        ];
 
         Setting::create([
             'key' => $key,
@@ -187,22 +230,34 @@ class SettingsSeeder extends Seeder
         ]);
     }
 
-    private function createSocialLinksSetting (string $key, int $amount): void
+    private function createSocialLinksSetting (string $key): void
     {
-        $links = [];
-
-        for ($i = 0; $i < $amount; $i++) {
-            $image_path = $this->fakeSocialImage();
-
-            $links[] = [
+        $links = [
+            [
                 'key' => Str::uuid()->toString(),
                 'layout' => 'SocialLinkItem',
                 'attributes' => [
-                    'link' => fake()->url(),
-                    'image' => Storage::disk('public')->url($image_path),
+                    'link' => 'https://t.me/TopSilver_Online/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/telegram.svg'),
                 ],
-            ];
-        }
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'SocialLinkItem',
+                'attributes' => [
+                    'link' => 'https://www.instagram.com/top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/instagram.svg'),
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'SocialLinkItem',
+                'attributes' => [
+                    'link' => 'https://facebook.com/top.silver.ua/',
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/facebook.svg'),
+                ],
+            ],
+        ];
 
         Setting::create([
             'key' => $key,
@@ -217,6 +272,20 @@ class SettingsSeeder extends Seeder
     {
         $source = base_path('resources/src/img/fake.png');
         $fileName = 'settings/' . Str::uuid() . '.png';
+
+        Storage::disk('public')->put(
+            $fileName,
+            file_get_contents($source)
+        );
+
+        return $fileName;
+    }
+
+    public function storageImageFromLocal(string $path): string
+    {
+        $source = base_path($path);
+        $extension = pathinfo($source, PATHINFO_EXTENSION);
+        $fileName = 'settings/' . Str::uuid() . '.' . $extension;
 
         Storage::disk('public')->put(
             $fileName,

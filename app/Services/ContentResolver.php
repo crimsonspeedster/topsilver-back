@@ -18,6 +18,7 @@ class ContentResolver
     {
         return collect($blocks)->map(function ($block) {
             return match ($block['layout']) {
+                'BannersSlider' => $this->resolveBannersSlider($block),
                 'InstagramGrid' => $this->resolveInstagramGrid($block),
                 'CategoriesGrid' => $this->resolveCategoriesGrid($block),
                 'ProductsGrid' => $this->resolveProductsGrid($block),
@@ -27,6 +28,20 @@ class ContentResolver
                 default => $block,
             };
         })->toArray();
+    }
+
+    private function resolveBannersSlider(array $block): array
+    {
+        $block['attributes']['slides'] = array_map(function ($attr) {
+            if (isset($attr['attributes']['image'])) {
+                $image_link = $this->resolveImage($attr['attributes']['image']);
+                $attr['attributes']['image'] = $image_link;
+            }
+
+            return $attr;
+        }, $block['attributes']['slides']);
+
+        return $block;
     }
 
     private function resolveMegaMenu(array $block): array
@@ -43,7 +58,10 @@ class ContentResolver
                 return $this->resolveMenuItem($part);
             }
             elseif ($part['layout'] === 'MenuImage') {
-                return $this->resolveMenuImage($part);
+                $image_name = $part['attributes']['image'];
+                $part['attributes']['image'] = $this->resolveImage($image_name);
+
+                return $part;
             }
 
             return $part;
@@ -55,14 +73,9 @@ class ContentResolver
         return $block;
     }
 
-    private function resolveMenuImage(array $block): array
+    private function resolveImage(string $image_name): string
     {
-        $image_name = $block['attributes']['image'];
-        $image_url = Storage::disk('public')->url($image_name);
-
-        $block['attributes']['image'] = $image_url;
-
-        return $block;
+        return Storage::disk('public')->url($image_name);
     }
 
     private function resolveMenuItem(array $block): array

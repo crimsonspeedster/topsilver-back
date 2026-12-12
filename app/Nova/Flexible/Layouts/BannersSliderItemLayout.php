@@ -21,21 +21,18 @@ class BannersSliderItemLayout extends Layout
                     'white' => 'White',
                     'black' => 'Black',
                 ])
-                ->displayUsingLabels()
-                ->required(),
+                ->displayUsingLabels(),
 
             Select::make('Position', 'position')
                 ->options([
                     'left' => 'Left',
                     'center' => 'Center',
                 ])
-                ->displayUsingLabels()
-                ->required(),
+                ->displayUsingLabels(),
 
             Text::make('Overhead'),
 
-            Text::make('Title')
-                ->required(),
+            Text::make('Title'),
 
             Select::make('Title tag', 'title_tag')
                 ->options([
@@ -45,12 +42,11 @@ class BannersSliderItemLayout extends Layout
                     'h4' => 'H4',
                     'h5' => 'H5',
                     'h6' => 'H6',
-                ])
-                ->required(),
+                ]),
 
             Flexible::make('Button')
                 ->addLayout(ButtonLayout::class)
-                ->rules('required', 'max:1'),
+                ->rules('max:1', 'required'),
 
             Image::make('Image')
                 ->required(),

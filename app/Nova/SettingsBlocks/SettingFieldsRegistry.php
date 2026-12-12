@@ -16,6 +16,7 @@ class SettingFieldsRegistry
             NumberFields::class,
             ProductAdvantagesFields::class,
             MarkdownFields::class,
+            CodeFields::class,
         ];
     }
 

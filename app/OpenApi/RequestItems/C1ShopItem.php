@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: "short_description", type: "string", example: "Продуктовий супермаркет", nullable: true),
         new OA\Property(property: "address", type: "string", example: "вул. Хрещатик, 10"),
         new OA\Property(property: "address_link", type: "string", example: "https://maps.google.com/?q=50.45,30.52"),
-        new OA\Property(property: "phone", type: "string", example: "380630000000"),
+        new OA\Property(property: "phone", type: "string", example: "380630000000", nullable: true),
         new OA\Property(property: "time_working", type: "string", example: "08:00-22:00"),
     ],
     type: "object"
