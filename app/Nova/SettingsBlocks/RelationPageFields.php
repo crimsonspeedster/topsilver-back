@@ -2,7 +2,7 @@
 namespace App\Nova\SettingsBlocks;
 
 use App\Interfaces\SettingFields;
-use App\Nova\Page;
+use App\Nova\Page as PageResource;
 use Outl1ne\MultiselectField\Multiselect;
 
 class RelationPageFields implements SettingFields
@@ -17,7 +17,7 @@ class RelationPageFields implements SettingFields
         return [
             Multiselect::make('Model', 'value->data')
                 ->singleSelect()
-                ->asyncResource(Page::class)
+                ->asyncResource(PageResource::class)
                 ->hideFromIndex()
                 ->required(),
         ];
