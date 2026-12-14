@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Instagram\Instagram;
+use App\Nova\Tools\CacheClear;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -90,6 +91,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         return [
             new Instagram(),
+            new CacheClear(),
         ];
     }
 

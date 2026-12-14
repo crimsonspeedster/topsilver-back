@@ -4,4 +4,5 @@ return [
     App\Providers\AppServiceProvider::class,
     App\Providers\HorizonServiceProvider::class,
     App\Providers\NovaServiceProvider::class,
+    App\Nova\Tools\CacheClearServiceProvider::class,
 ];

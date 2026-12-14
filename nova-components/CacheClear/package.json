@@ -1,0 +1,9 @@
+{
+    "private": true,
+    "scripts": {
+        "production": "mix --production"
+    },
+    "devDependencies": {
+        "laravel-nova-devtool": "file:vendor/laravel/nova-devtool"
+    }
+}
