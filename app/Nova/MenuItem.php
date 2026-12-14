@@ -118,7 +118,8 @@ class MenuItem extends Resource
                 )
                 ->default(0),
 
-            BelongsTo::make('HTML Block', 'htmlBlock', HTMLBlock::class),
+            BelongsTo::make('HTML Block', 'htmlBlock', HTMLBlock::class)
+                ->nullable(),
 
             BelongsTo::make('Menu', 'menu', Menu::class),
 
