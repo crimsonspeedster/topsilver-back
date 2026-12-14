@@ -34,15 +34,15 @@ class FlexibleContentBuilder
     {
         $blocks = [
             BannersSlider::class,
-//            CategoriesGrid::class,
-//            ProductsGrid::class,
-//            Banners::class,
-//            ProductsGridWithTabs::class,
-//            Banners::class,
-//            LatestPromotions::class,
+            CategoriesGrid::class,
+            ProductsGrid::class,
+            Banners::class,
+            ProductsGridWithTabs::class,
+            Banners::class,
+            LatestPromotions::class,
 //            InstagramGrid::class,
-//            ContentBlock::class,
-//            Advantages::class,
+            ContentBlock::class,
+            Advantages::class,
         ];
 
         $content = [];

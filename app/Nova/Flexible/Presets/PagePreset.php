@@ -5,6 +5,7 @@ use App\Nova\Flexible\Layouts\AdvantagesLayout;
 use App\Nova\Flexible\Layouts\BannersLayout;
 use App\Nova\Flexible\Layouts\BannersSliderLayout;
 use App\Nova\Flexible\Layouts\CategoriesGridLayout;
+use App\Nova\Flexible\Layouts\CodeLayout;
 use App\Nova\Flexible\Layouts\ContentBlockLayout;
 use App\Nova\Flexible\Layouts\InstagramGridLayout;
 use App\Nova\Flexible\Layouts\LatestPromotionsLayout;
@@ -28,5 +29,6 @@ class PagePreset extends Preset
         $field->addLayout(BannersSliderLayout::class);
         $field->addLayout(LatestPromotionsLayout::class);
         $field->addLayout(FaqBlockLayout::class);
+        $field->addLayout(CodeLayout::class);
     }
 }
