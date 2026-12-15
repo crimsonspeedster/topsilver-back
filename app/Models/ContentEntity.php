@@ -75,7 +75,7 @@ abstract class ContentEntity extends Model implements HasMedia, ContentEntityInt
 
     public function getBlocksAttribute(): array
     {
-        return app(ContentResolver::class)->resolve($this->content);
+        return app(ContentResolver::class)->resolve($this->content ?? []);
     }
 
     public function getIsHomePageAttribute(): bool
