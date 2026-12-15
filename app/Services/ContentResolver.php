@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 
 class ContentResolver
 {
-    public function resolve(array $blocks): array
+    public function resolve(array $blocks = []): array
     {
         return collect($blocks)->map(function ($block) {
             return match ($block['layout']) {
