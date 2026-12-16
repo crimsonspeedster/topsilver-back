@@ -1,9 +1,8 @@
 <?php
 namespace App\Nova\Flexible\Layouts;
 
-use App\Nova\InstagramPost;
 use Laravel\Nova\Fields\Text;
-use Outl1ne\MultiselectField\Multiselect;
+use Laravel\Nova\Fields\URL;
 use Whitecube\NovaFlexibleContent\Layouts\Layout;
 
 class InstagramGridLayout extends Layout
@@ -17,6 +16,10 @@ class InstagramGridLayout extends Layout
         return [
             Text::make('Title')
                 ->required(),
+
+            Text::make('Subtitle'),
+
+            URL::make('Link', 'instagram_link'),
         ];
     }
 }

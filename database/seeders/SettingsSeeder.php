@@ -53,7 +53,8 @@ class SettingsSeeder extends Seeder
         $this->createCodeSetting('size_guide', fake()->realText(1500));
         $this->createSocialLinksSetting('social_links');
         $this->createContactSetting('contacts', 4);
-        $this->createBoolSetting('show_watermark', true);
+        $this->createBoolSetting('show_watermark', false);
+        $this->createBoolSetting('enable_shop_availability', false);
         $this->createProductAdvantagesSetting('product_advantages');
         $this->createSeoRobotsSetting();
     }
