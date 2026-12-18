@@ -23,6 +23,13 @@ class UserSeeder extends Seeder
         ]);
 
         User::factory()->create([
+            'email' => config('app.developer_1c.email'),
+            'password' => Hash::make(config('app.developer_1c.password')),
+            'phone' => config('app.developer_1c.phone'),
+            'role' => UserRoles::Developer,
+        ]);
+
+        User::factory()->create([
             'email' => config('app.admin.email'),
             'password' => Hash::make(config('app.admin.password')),
             'role' => UserRoles::Admin,

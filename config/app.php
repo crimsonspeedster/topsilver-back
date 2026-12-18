@@ -117,6 +117,12 @@ return [
         'phone' => env('APP_ADMIN_PHONE', '380630000001'),
     ],
 
+    'developer_1c' => [
+        'password' => env('APP_1C_PASSWORD', 'password'),
+        'email' => env('APP_1C_EMAIL', 'developer@gmail.com'),
+        'phone' => env('APP_1C_PHONE', '380630000001'),
+    ],
+
     'currency' => env('CURRENCY_SYMBOL_CODE', '$'),
 
     /*
