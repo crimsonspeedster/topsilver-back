@@ -15,7 +15,12 @@ class CategoriesGridItemLayout extends Layout
     public function fields(): array
     {
         return [
-            Image::make('Image')->required(),
+            Image::make('Image (PC)', 'image')
+                ->required(),
+
+            Image::make('Image (Laptop)', 'image_laptop'),
+
+            Image::make('Image (Mobile)', 'image_mob'),
 
             Multiselect::make('Category')
                 ->singleSelect()

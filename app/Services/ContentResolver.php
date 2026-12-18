@@ -18,6 +18,7 @@ class ContentResolver
     {
         return collect($blocks)->map(function ($block) {
             return match ($block['layout']) {
+                'Banners' => $this->resolveBanners($block),
                 'BannersSlider' => $this->resolveBannersSlider($block),
                 'InstagramGrid' => $this->resolveInstagramGrid($block),
                 'CategoriesGrid' => $this->resolveCategoriesGrid($block),
@@ -29,6 +30,17 @@ class ContentResolver
                 default => $block,
             };
         })->toArray();
+    }
+
+    private function resolveBanners(array $block): array
+    {
+        $block['attributes']['banners'] = array_map(function ($item) {
+            $item['attributes']['image'] = $this->resolveImage($item['attributes']['image']);
+
+            return $item;
+        }, $block['attributes']['banners']);
+
+        return $block;
     }
 
     private function resolverAdvantages(array $block): array
@@ -162,6 +174,16 @@ class ContentResolver
     {
         $block['attributes']['categories'] = collect($block['attributes']['categories'])
             ->map(function ($item) {
+                $item['attributes']['image'] = $this->resolveImage($item['attributes']['image']);
+
+                if (isset($item['attributes']['image_laptop'])) {
+                    $item['attributes']['image_laptop'] = $this->resolveImage($item['attributes']['image_laptop']);
+                }
+
+                if (isset($item['attributes']['image_mob'])) {
+                    $item['attributes']['image_mob'] = $this->resolveImage($item['attributes']['image_mob']);
+                }
+
                 return $this->resolveCategoriesGridItem($item);
             })->toArray();
 

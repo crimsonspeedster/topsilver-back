@@ -96,6 +96,21 @@ class BannersSlider implements Block
                     'image_mob' => self::storageImageFromLocal('resources/src/img/production/banners_slider/banner_5_mob.webp'),
                 ],
             ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'BannersSliderItem',
+                'attributes' => [
+                    'overhead' => null,
+                    'title' => null,
+                    'text_color' => null,
+                    'title_tag' => null,
+                    'position' => null,
+                    'button' => [self::button()],
+                    'image_pc' => self::storageImageFromLocal('resources/src/img/production/banners_slider/banner_6.webp'),
+                    'image_laptop' => self::storageImageFromLocal('resources/src/img/production/banners_slider/banner_6_laptop.webp'),
+                    'image_mob' => self::storageImageFromLocal('resources/src/img/production/banners_slider/banner_6_mob.webp'),
+                ],
+            ],
         ];
 
         return $blocks;
