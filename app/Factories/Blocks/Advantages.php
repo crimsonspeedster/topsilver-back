@@ -20,36 +20,53 @@ class Advantages implements Block
 
     private static function blocks(): array
     {
-        $blocks = [];
-
-        for ($i = 1; $i <= 4; $i++) {
-            $fake_image_path = self::fakeImage();
-
-            $blocks[] = [
+        $blocks = [
+            [
                 'key' => Str::uuid()->toString(),
                 'layout' => 'AdvantageItem',
                 'attributes' => [
-                    'image' => Storage::disk('public')->url($fake_image_path),
-                    'title' => fake()->title(),
-                    'description' => fake()->sentence(),
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/advantage_1.svg'),
+                    'title' => 'БОНУСИ ТА КЕШБЕК',
+                    'description' => '<p>Повертаємо 5% від покупки на бонусний рахунок для майбутніх замовлень</p>',
                 ],
-            ];
-        }
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'AdvantageItem',
+                'attributes' => [
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/advantage_2.svg'),
+                    'title' => 'БЕЗКОШТОВНА ДОСТАВКА',
+                    'description' => '<p>Безкоштовна доставка всіх замовлень від 3000 грн оплачених онлайн</p>',
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'AdvantageItem',
+                'attributes' => [
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/advantage_3.svg'),
+                    'title' => 'ШВИДКА ВІДПРАВКА',
+                    'description' => '<p>Відправляємо замовлення день в день</p> <p>Встигніть замовити до 16:00</p>',
+                ],
+            ],
+            [
+                'key' => Str::uuid()->toString(),
+                'layout' => 'AdvantageItem',
+                'attributes' => [
+                    'image' => self::storageImageFromLocal('resources/src/img/production/icons/advantage_4.svg'),
+                    'title' => 'ГАРАНТІЯ ЯКОСТІ ТА ОБМІН',
+                    'description' => '<p>Бездоганна якість, можливість обміну та гарантійний ремонт впродовж 12 місяців</p>',
+                ],
+            ],
+        ];
 
         return $blocks;
     }
 
-    private static function fakeImage(): string
+    private static function storageImageFromLocal(string $path): string
     {
-        $images = [
-            'resources/src/img/icon_1.png',
-            'resources/src/img/icon_2.png',
-            'resources/src/img/icon_3.png',
-            'resources/src/img/icon_4.png',
-        ];
-
-        $source = base_path(fake()->randomElement($images));
-        $fileName = 'settings/' . Str::uuid() . '.png';
+        $source = base_path($path);
+        $extension = pathinfo($source, PATHINFO_EXTENSION);
+        $fileName = 'settings/' . Str::uuid() . '.' . $extension;
 
         Storage::disk('public')->put(
             $fileName,

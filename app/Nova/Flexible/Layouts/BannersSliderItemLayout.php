@@ -48,8 +48,12 @@ class BannersSliderItemLayout extends Layout
                 ->addLayout(ButtonLayout::class)
                 ->rules('max:1', 'required'),
 
-            Image::make('Image')
+            Image::make('Image (PC)', 'image_pc')
                 ->required(),
+
+            Image::make('Image (Laptop)', 'image_laptop'),
+
+            Image::make('Image (Mobile)', 'image_mob'),
         ];
     }
 }

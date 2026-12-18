@@ -46,13 +46,16 @@ class SettingsSeeder extends Seeder
             <p>TOP SILVER — прикраси, які тобі личать.</p>
         ");
         $this->createTextSetting('footer_description', "
-            ПН-ПТ 09:00 - 20:00 <br>
-            СБ-НД 09:00 - 20:00
+            <h5 class='menu-title corporate-color'>Графік роботи</h5>
+
+            <p>ПН-ПТ 09:00 - 20:00 <br>
+            СБ-НД 09:00 - 20:00</p>
         ");
         $this->createCodeSetting('delivery_and_return', fake()->realText(2000));
         $this->createCodeSetting('size_guide', fake()->realText(1500));
         $this->createSocialLinksSetting('social_links');
-        $this->createContactSetting('contacts', 4);
+        $this->createContactSetting('contacts');
+        $this->createSocialBlockSetting('social_block');
         $this->createBoolSetting('show_watermark', false);
         $this->createBoolSetting('enable_shop_availability', false);
         $this->createProductAdvantagesSetting('product_advantages');
@@ -154,7 +157,7 @@ class SettingsSeeder extends Seeder
         ]);
     }
 
-    private function createContactSetting (string $key, int $amount): void
+    private function createContactSetting (string $key): void
     {
         $contacts = [
             [
@@ -175,6 +178,20 @@ class SettingsSeeder extends Seeder
                     'image' => self::storageImageFromLocal('resources/src/img/production/icons/mail.svg'),
                 ],
             ],
+        ];
+
+        Setting::create([
+            'key' => $key,
+            'value' => [
+                'data' => $contacts,
+            ],
+            'type' => 'contacts'
+        ]);
+    }
+
+    private function createSocialBlockSetting (string $key): void
+    {
+        $block = [
             [
                 'key' => Str::uuid()->toString(),
                 'layout' => 'ContactItemLink',
@@ -225,7 +242,7 @@ class SettingsSeeder extends Seeder
         Setting::create([
             'key' => $key,
             'value' => [
-                'data' => $contacts,
+                'data' => $block,
             ],
             'type' => 'contacts'
         ]);

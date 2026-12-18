@@ -25,17 +25,39 @@ class ContentResolver
                 'ProductsGridWithTabs' => $this->resolveProductsGridWithTabs($block),
                 'LatestPromotions' => $this->resolveLatestPromotions($block),
                 'MegaMenu' => $this->resolveMegaMenu($block),
+                'Advantages' => $this->resolverAdvantages($block),
                 default => $block,
             };
         })->toArray();
     }
 
+    private function resolverAdvantages(array $block): array
+    {
+        $block['attributes']['blocks'] = array_map(function ($subitem) {
+            $subitem['attributes']['image'] = $this->resolveImage($subitem['attributes']['image']);
+
+            return $subitem;
+        }, $block['attributes']['blocks']);
+
+        return $block;
+    }
+
     private function resolveBannersSlider(array $block): array
     {
         $block['attributes']['slides'] = array_map(function ($attr) {
-            if (isset($attr['attributes']['image'])) {
-                $image_link = $this->resolveImage($attr['attributes']['image']);
-                $attr['attributes']['image'] = $image_link;
+            if (isset($attr['attributes']['image_pc'])) {
+                $image_link = $this->resolveImage($attr['attributes']['image_pc']);
+                $attr['attributes']['image_pc'] = $image_link;
+            }
+
+            if (isset($attr['attributes']['image_laptop'])) {
+                $image_link = $this->resolveImage($attr['attributes']['image_laptop']);
+                $attr['attributes']['image_laptop'] = $image_link;
+            }
+
+            if (isset($attr['attributes']['image_mob'])) {
+                $image_link = $this->resolveImage($attr['attributes']['image_mob']);
+                $attr['attributes']['image_mob'] = $image_link;
             }
 
             return $attr;
