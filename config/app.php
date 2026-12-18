@@ -114,13 +114,13 @@ return [
     'admin' => [
         'password' => env('APP_ADMIN_PASSWORD', 'password'),
         'email' => env('APP_ADMIN_EMAIL', 'developer@gmail.com'),
-        'phone' => env('APP_ADMIN_PHONE', '380630000001'),
+        'phone' => env('APP_ADMIN_PHONE', '380630000002'),
     ],
 
     'developer_1c' => [
         'password' => env('APP_1C_PASSWORD', 'password'),
-        'email' => env('APP_1C_EMAIL', 'developer@gmail.com'),
-        'phone' => env('APP_1C_PHONE', '380630000001'),
+        'email' => env('APP_1C_EMAIL', 'developer_1c@gmail.com'),
+        'phone' => env('APP_1C_PHONE', '380630000003'),
     ],
 
     'currency' => env('CURRENCY_SYMBOL_CODE', '$'),
