@@ -39,6 +39,7 @@ abstract class TaxonomyEntity extends Model implements ContentEntityInterface, H
     protected function baseFillable(): array
     {
         return [
+            'overhead',
             'external_id',
             'parent_external_id',
             'status',

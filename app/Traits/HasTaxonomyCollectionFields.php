@@ -28,6 +28,8 @@ trait HasTaxonomyCollectionFields
             Text::make('Title')
                 ->rules('required'),
 
+            Text::make('Overhead'),
+
             Text::make('External ID', 'external_id')
                 ->readonly(),
 
@@ -43,9 +45,15 @@ trait HasTaxonomyCollectionFields
                 ->rules('required'),
 
             Image::make('Image')
-                ->store($this->imageStoreCallback())
+                ->store($this->imageStoreCallback('media'))
                 ->preview(fn ($value, $disk, $model) => $model->getFirstMediaUrl('media'))
                 ->thumbnail(fn ($value, $disk, $model) => $model->getFirstMediaUrl('media'))
+                ->disableDownload(),
+
+            Image::make('Banner')
+                ->store($this->imageStoreCallback('banner'))
+                ->preview(fn ($value, $disk, $model) => $model->getFirstMediaUrl('banner'))
+                ->thumbnail(fn ($value, $disk, $model) => $model->getFirstMediaUrl('banner'))
                 ->disableDownload(),
 
             BelongsTo::make('Parent', 'parent', $resourceClass)
@@ -65,11 +73,11 @@ trait HasTaxonomyCollectionFields
         ];
     }
 
-    protected function imageStoreCallback(): callable
+    protected function imageStoreCallback(string $collection_name): callable
     {
-        return function ($request, $model, $attribute) {
+        return function ($request, $model, $attribute) use ($collection_name) {
             if ($request->hasFile($attribute)) {
-                $model->addMediaFromRequest($attribute)->toMediaCollection('media');
+                $model->addMediaFromRequest($attribute)->toMediaCollection($collection_name);
             }
 
             return [];

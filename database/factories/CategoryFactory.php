@@ -21,6 +21,7 @@ class CategoryFactory extends Factory
     {
         return [
             'external_id' => 'local_' . Str::uuid()->toString(),
+            'overhead' => $this->faker->title(),
             'title' => $this->faker->title(),
             'description' => $this->faker->text(),
             'content' => [],

@@ -16,6 +16,7 @@ class TaxonomyResource extends JsonResource
             'id' => $this->id,
             'external_id' => $this->external_id,
             'title' => $this->title,
+            'overhead' => $this->overhead,
             'description' => $this->description,
             'content' => $this->content,
             'media' => new MediaResource($this->getFirstMedia('media')),

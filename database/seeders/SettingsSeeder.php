@@ -43,7 +43,7 @@ class SettingsSeeder extends Seeder
         $this->createTextSetting('top_banner_text', 'Безкоштовна доставка від 3000 грн по всій Україні.');
         $this->createTextSetting('subscribe_text', "
             <p>TOP SILVER — срібні прикраси створені для тебе, щоб підкреслити жіночність та красу. Стильні та вишукані моделі для особливих подій та повсякденних образів: casual style, стримана геометрія, незмінна у часі класика, дизайнерські форми та актуальні тренди.</p>
-            <p>TOP SILVER — прикраси, які тобі личать.</p>
+            <p class='menu-title corporate-color'>TOP SILVER — прикраси, які тобі личать.</p>
         ");
         $this->createTextSetting('footer_description', "
             <h5 class='menu-title corporate-color'>Графік роботи</h5>

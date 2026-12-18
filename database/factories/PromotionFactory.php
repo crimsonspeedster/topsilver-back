@@ -23,6 +23,7 @@ class PromotionFactory extends Factory
     {
         return [
             'external_id' => 'local_' . Str::uuid()->toString(),
+            'overhead' => $this->faker->name(),
             'title' => $this->faker->name(),
             'description' => $this->faker->text(),
             'content' => FlexibleContentBuilder::contentBlockSet(),

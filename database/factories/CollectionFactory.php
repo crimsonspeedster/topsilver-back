@@ -23,6 +23,7 @@ class CollectionFactory extends Factory
         return [
             'external_id' => 'local_' . Str::uuid()->toString(),
             'title' => $this->faker->name(),
+            'overhead' => $this->faker->name(),
             'description' => $this->faker->text(),
             'content' => FlexibleContentBuilder::contentBlockSet(),
             'status' => EntityStatus::Published,

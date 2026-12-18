@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('external_id')->unique();
             $table->string('parent_external_id')->nullable();
+            $table->string('overhead')->nullable();
             $table->string('title');
             $table->string('status')->default('draft');
             $table->text('description')->nullable();

@@ -18,7 +18,6 @@ class LocationSeeder extends Seeder
             'mobile',
             'footer_first',
             'footer_second',
-            'footer_third',
         ];
 
         foreach ($locations as $location) {

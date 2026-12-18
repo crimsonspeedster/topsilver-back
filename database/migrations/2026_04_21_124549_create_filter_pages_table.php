@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('filter_pages', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('category_id')->index();
+            $table->string('overhead')->nullable();
             $table->string('title');
             $table->string('status')->default('draft');
             $table->text('description')->nullable();
