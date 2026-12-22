@@ -39,7 +39,7 @@ class SettingsSeeder extends Seeder
         $this->createImageSetting('watermark_image', $logo_path);
         $this->createImageSetting('checkout_banner', $banner_path);
         $this->createImageSetting('cart_banner', $banner_path);
-        $this->createNumberSetting('free_shipping', 5000);
+        $this->createNumberSetting('free_shipping', 3000);
         $this->createTextSetting('top_banner_text', 'Безкоштовна доставка від 3000 грн по всій Україні.');
         $this->createTextSetting('subscribe_text', "
             <p>TOP SILVER — срібні прикраси створені для тебе, щоб підкреслити жіночність та красу. Стильні та вишукані моделі для особливих подій та повсякденних образів: casual style, стримана геометрія, незмінна у часі класика, дизайнерські форми та актуальні тренди.</p>

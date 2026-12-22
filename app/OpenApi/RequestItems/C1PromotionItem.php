@@ -18,6 +18,7 @@ use OpenApi\Attributes as OA;
             default: PromotionTypes::ONE_PLUS_ONE_EQUALS_THREE->value,
             enum: PromotionTypes::VALUES,
         ),
+        new OA\Property(property: "overhead", type: "string", example: "Срібло 925", nullable: true),
         new OA\Property(property: "description", type: "string", example: "При покупке 2х товаров получи 3й в подарок", nullable: true),
         new OA\Property(property: "message_for_cart", type: "string", example: "Товар добавленый в вашу корзину учавствует в акции 1+1=3, если хотите чтобы акция сработала - добавте в корзину 3 или более товаров из данной акции", nullable: true),
     ],

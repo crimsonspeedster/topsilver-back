@@ -8,6 +8,7 @@ use OpenApi\Attributes as OA;
     properties: [
         new OA\Property(property: "id", type: "string", example: "1c_1001"),
         new OA\Property(property: "title", type: "string", example: "Ноутбуки"),
+        new OA\Property(property: "overhead", type: "string", example: "Срібло 925", nullable: true),
         new OA\Property(property: "description", type: "string", example: "Все ноутбуки", nullable: true),
         new OA\Property(property: "parent_id", type: "string", nullable: true),
     ],

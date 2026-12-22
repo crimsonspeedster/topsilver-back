@@ -150,6 +150,7 @@ class ProcessBatchTaxonomiesJob implements ShouldQueue
             $entityRows[$externalId] = [
                 'external_id' => $externalId,
                 'title' => $title,
+                'overhead' => $item['overhead'] ?? null,
                 'description' => $item['description'] ?? null,
                 'parent_external_id' => $item['parent_id'] ?? null,
                 'status' => EntityStatus::Published,
@@ -171,6 +172,7 @@ class ProcessBatchTaxonomiesJob implements ShouldQueue
             ['external_id'],
             [
                 'title',
+                'overhead',
                 'description',
                 'parent_external_id',
                 'status',
@@ -238,6 +240,9 @@ class ProcessBatchTaxonomiesJob implements ShouldQueue
             ],
             'title' => [
                 'required' => true,
+            ],
+            'overhead' => [
+                'required' => false,
             ],
             'description' => [
                 'required' => false,

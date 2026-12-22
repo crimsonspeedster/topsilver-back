@@ -45,7 +45,7 @@ class Advantages implements Block
                 'attributes' => [
                     'image' => self::storageImageFromLocal('resources/src/img/production/icons/advantage_3.svg'),
                     'title' => 'ШВИДКА ВІДПРАВКА',
-                    'description' => '<p>Відправляємо замовлення день в день</p> <p>Встигніть замовити до 16:00</p>',
+                    'description' => '<p>Відправляємо замовлення день в день. Встигніть замовити до 16:00</p>',
                 ],
             ],
             [
